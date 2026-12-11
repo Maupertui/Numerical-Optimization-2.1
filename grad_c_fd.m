@@ -9,7 +9,7 @@ function g = grad_c_fd (x, h)
     B=x(2:end);
     
     
-    dA = (phi(A+h, B) - (n-1)*phi(A-h,B))/(2*h);
+    dA = (phi(A+h, B) - phi(A-h,B))/(2*h);
     dB = (phi(A, B+h) - phi(A,B-h))/(2*h);
 
     C1 = (psi(A(1)+h, B(end))-psi(A(1)-h,B(end)))/(2*h);

@@ -11,3 +11,4 @@ Per compilare il file `.tex` in PDF sul proprio computer è necessario installar
 - Cercare e installare l'estensione LaTeX Workshop.
 
 È possibile che non funzioni subito, bisogna possibilmente modificare il file `settings.json`, ma per quello chiedete all'IA che ve lo spiega molto meglio.
+<img width="756" height="722" alt="image" src="https://github.com/user-attachments/assets/af80f6f0-6bbf-4f26-a677-b2909621046a" />

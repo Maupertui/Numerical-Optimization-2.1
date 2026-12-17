@@ -1,4 +1,4 @@
-function g = grad_c_fd (x, h)
+function g = grad_c_fd_A1 (x, h)
 
     x=x(:);
     n=length(x);

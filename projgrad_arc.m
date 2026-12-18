@@ -1,4 +1,4 @@
-function [xk, fk, stat_norm, k, xseq, btseq] = ...
+function [xk, fk, gradfk_norm, k, xseq, btseq, stat_norm] = ...
     projgrad_arc(x0, gamma, Pi_X, f, gradf, ...
     kmax, tolstat, c1, rho, btmax, tolx)
 % Inputs:
@@ -30,6 +30,7 @@ x0 = xk;
 fk = f(xk);
 k = 0;
 gradfk = gradf(xk);
+gradfk_norm = norm(gradfk);
 stat_norm = norm(xk - Pi_X(xk - gradfk));
 deltaxk = tolx + 1;
 
@@ -81,6 +82,7 @@ while k < kmax && stat_norm >= tolstat && deltaxk >= tolx
     xk = xnew;
     fk = fnew;
     gradfk = gradf(xk);
+    gradfk_norm = norm(gradfk);
     stat_norm = norm(xk - Pi_X(xk - gradfk));
 
     % Increase iteration counter

@@ -8,7 +8,7 @@ function g = grad_c_fd_A1 (x, h)
     A=x(1:end-1);
     B=x(2:end);
     
-    
+    %% C-FD
     dA = (phi(A+h, B) - phi(A-h,B))/(2*h);
     dB = (phi(A, B+h) - phi(A,B-h))/(2*h);
 

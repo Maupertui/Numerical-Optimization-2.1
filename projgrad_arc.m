@@ -20,7 +20,17 @@ farmijo = @(fk, c1_gradfk_step) fk + c1_gradfk_step;
 
 % Initializations
 n = length(x0);
-xseq = zeros(n, kmax);
+xk = Pi_X(x0);
+if n == 2
+
+    xseq = zeros(n,kmax+1);
+    xseq(:,1) = xk;
+
+else
+
+    xseq = [];
+
+end
 btseq = zeros(1, kmax);
 
 % Initial projection on X
@@ -76,28 +86,30 @@ while k < kmax && stat_norm >= tolstat && deltaxk >= tolx
     end
 
     % Variation between old and new xk
-    deltaxk = norm(xnew - xk);
+    deltaxk = norm(stepk);
 
     % Update xk, fk, gradfk, stat_norm
     xk = xnew;
     fk = fnew;
     gradfk = gradf(xk);
-    gradfk_norm = norm(gradfk);
+    
     stat_norm = norm(xk - Pi_X(xk - gradfk));
 
     % Increase iteration counter
     k = k + 1;
 
     % Store iterates and backtracking counts
-    xseq(:, k) = xk;
+    if n == 2
+        xseq(:,k+1) = xk;
+    end
     btseq(k) = bt;
 end
 
-% Cut xseq and btseq to the actual number of iterations
-xseq = xseq(:, 1:k);
+gradfk_norm = norm(gradfk);
+if n == 2
+    xseq = xseq(:,1:k+1);
+end
 btseq = btseq(1:k);
 
-% Prepend initial feasible point x0
-xseq = [x0, xseq];
 
 end

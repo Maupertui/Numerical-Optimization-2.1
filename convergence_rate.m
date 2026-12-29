@@ -4,26 +4,37 @@ function [rate_str, rate_val] = convergence_rate(xseq, x_star)
 % Syntax:
 %   [rate_str, rate_val] = convergence_rate(xseq)
 %   [rate_str, rate_val] = convergence_rate(xseq, x_star)
+%   [rate_str, rate_val] = convergence_rate(statseq)
 %
 % Inputs:
-%   xseq   - Iterate history matrix [n x (k+1)] or vector of stationarity/error norms
+%   xseq   - Iterate history matrix [n x (k+1)] or 1D vector of stationarity/error norms
 %   x_star - (Optional) Known minimizer vector [n x 1]. Defaults to xseq(:, end).
 %
 % Outputs:
 %   rate_str - Character vector description ("Linear", "Superlinear", "Sublinear", "N/A")
 %   rate_val - Estimated asymptotic reduction factor C = ||x_{k+1}-x*|| / ||x_k-x*||
 
-if isempty(xseq) || size(xseq, 2) < 3
+if isempty(xseq)
     rate_str = 'N/A';
     rate_val = NaN;
     return;
 end
 
-if isvector(xseq) && size(xseq, 1) == 1
-    % Passed as 1D norm sequence
+if isvector(xseq)
+    % Passed as 1D norm sequence (e.g. statseq or errseq)
     err = xseq(:)';
+    if length(err) < 3
+        rate_str = 'N/A';
+        rate_val = NaN;
+        return;
+    end
 else
     % Passed as coordinate matrix [n x (k+1)]
+    if size(xseq, 2) < 3
+        rate_str = 'N/A';
+        rate_val = NaN;
+        return;
+    end
     if nargin < 2 || isempty(x_star)
         x_star = xseq(:, end);
     end
